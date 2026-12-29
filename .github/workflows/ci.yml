@@ -14,15 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
 
-      - uses: astral-sh/setup-uv@884ad927a57e558e7a70b92f2bccf9198a4be546 # v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          version: '0.13.5'
-          enable-cache: false
+          python-version-file: '.python-version'
 
-      - uses: getsentry/action-setup-venv@5a80476d175edf56cb205b08bc58986fa99d1725 # v3.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          cache-dependency-path: uv.lock
-          install-cmd: uv sync
+          version: '0.14.0'
+          activate-environment: true
+          cache-dependency-glob: uv.lock
+
+      - run: uv sync --locked --active
 
       - name: Run Black
         run: uv run black --check .
@@ -34,15 +36,17 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
 
-      - uses: astral-sh/setup-uv@884ad927a57e558e7a70b92f2bccf9198a4be546 # v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          version: '0.13.5'
-          enable-cache: false
+          python-version-file: '.python-version'
 
-      - uses: getsentry/action-setup-venv@5a80476d175edf56cb205b08bc58986fa99d1725 # v3.2.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          cache-dependency-path: uv.lock
-          install-cmd: uv sync
+          version: '0.14.0'
+          activate-environment: true
+          cache-dependency-glob: uv.lock
+
+      - run: uv sync --locked --active
 
       - name: Run tests
         run: uv run pytest tests/ -v
