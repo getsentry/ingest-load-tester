@@ -27,7 +27,7 @@ jobs:
       - run: uv sync --locked --active
 
       - name: Run Black
-        run: uv run black --check .
+        run: uv run --locked black --check .
 
   test:
     name: Test
@@ -49,4 +49,4 @@ jobs:
       - run: uv sync --locked --active
 
       - name: Run tests
-        run: uv run pytest tests/ -v
+        run: uv run --locked pytest tests/ -v
