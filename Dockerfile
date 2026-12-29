@@ -17,7 +17,7 @@ COPY docker-entrypoint.sh /
 
 # Copy application code and build dependencies.
 COPY . .
-RUN /root/.local/bin/uv sync
+RUN /root/.local/bin/uv sync --locked
 
 # Create config stubs
 RUN make setup-config
